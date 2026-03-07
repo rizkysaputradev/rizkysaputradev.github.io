@@ -1,6 +1,6 @@
 ---
 title: Blog
-subtitle: "Notes, writeups, and system-level thinking"
+subtitle: "Welcome to my personal blog"
 layout: page
 permalink: /blog/
 ---
@@ -9,8 +9,6 @@ permalink: /blog/
 
   <div class="blog-intro">
     <p class="muted">
-      A collection of technical notes, project writeups, and personal essays.
-      Posts may include code, diagrams, and research-style reflections.
     </p>
   </div>
 
@@ -22,7 +20,7 @@ permalink: /blog/
         id="blogSearch"
         class="blog-search-input"
         type="search"
-        placeholder="Search posts by title, tags, or keywords (e.g., compiler, memory, notes)…"
+        placeholder="Search posts by title, tags, or keywords (e.g., me, memory, notes, etc)"
         autocomplete="off"
       />
       <button id="blogSearchClear" class="blog-search-clear" type="button" aria-label="Clear search">
@@ -35,15 +33,12 @@ permalink: /blog/
   <hr class="blog-separator">
 
   <div class="blog-list">
-    {% if paginator %}
-      {% for post in paginator.posts %}
-        {% include post_item.html post=post %}
-      {% endfor %}
-    {% else %}
-      {% for post in site.posts %}
-        {% include post_item.html post=post %}
-      {% endfor %}
-    {% endif %}
+    {% comment %} Get only published posts from the _posts folder {% endcomment %}
+    {% assign posts_to_show = site.posts | where_exp: "item", "item.path contains '_posts'" %}
+    
+    {% for post in posts_to_show %}
+      {% include post_item.html post=post %}
+    {% endfor %}
   </div>
 
   <div id="blogNoResults" class="blog-no-results" hidden>
@@ -95,9 +90,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (meta) {
+      // Changed: Use item.dataset.url instead of getAttribute('href')
+      const uniqueUrls = new Set();
+      items.forEach(item => {
+        if (item.style.display !== "none") {
+          uniqueUrls.add(item.dataset.url);
+        }
+      });
+
       meta.textContent = terms.length
         ? `${shown} / ${items.length} shown`
-        : `${items.length} posts`;
+        : `${uniqueUrls.size} posts`;
     }
 
     if (noRes) noRes.hidden = shown !== 0;

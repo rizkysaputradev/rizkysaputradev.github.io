@@ -1,27 +1,26 @@
 {% assign p = include.post %}
 
-<a
+<div
   class="post-item"
-  href="{{ p.url }}"
+  data-url="{{ p.url }}" 
   data-title="{{ p.title | downcase }}"
   data-tags="{{ p.tags | join: ' ' | downcase }}"
   data-cats="{{ p.categories | join: ' ' | downcase }}"
-  data-excerpt="{{ p.excerpt | strip_html | strip_newlines | downcase }}"
+  data-excerpt="{{ p.subtitle | downcase }}" 
 >
   <div class="post-item-main">
-    <div class="post-item-title">{{ p.title }}</div>
+    <!-- 1. Title at the top -->
+    <div class="post-item-title">
+      <a href="{{ p.url }}">{{ p.title }}</a>
+    </div>
 
-    {% if p.subtitle %}
-      <div class="post-item-subtitle">{{ p.subtitle }}</div>
-    {% endif %}
-
+    <!-- 2. Meta info (Date, Read time, Tags) moved here -->
     <div class="post-item-meta muted">
-      <span class="post-item-read">{{ p.reading_time | default: "3 min read" }}</span>
-      <span class="dot">•</span>
-
-      <!-- clickable date -> year archive -->
       {% assign y = p.date | date: "%Y" %}
       <a class="post-item-date" href="/year/{{ y }}/">{{ p.date | date: "%B %d, %Y" }}</a>
+      
+      <span class="dot">•</span>
+      <span class="post-item-read">{{ p.reading_time | default: "3 min read" }}</span>
 
       {% if p.tags and p.tags.size > 0 %}
         <span class="dot">•</span>
@@ -32,11 +31,20 @@
         </span>
       {% endif %}
     </div>
+
+    <!-- 3. Subtitle at the bottom -->
+    {% if p.subtitle %}
+      <div class="post-item-subtitle">{{ p.subtitle }}</div>
+    {% endif %}
   </div>
 
   {% if p.thumb %}
     <div class="post-item-thumb">
-      <img src="{{ p.thumb }}" alt="{{ p.title }} thumbnail">
+      <a href="{{ p.url }}">
+        <img src="{{ p.thumb }}" alt="{{ p.title }} thumbnail">
+      </a>
     </div>
   {% endif %}
-</a>
+</div>
+
+
