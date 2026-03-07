@@ -1,9 +1,13 @@
 ---
 layout: default
 ---
+<!-- 1. Add the CSS at the very top -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net" />
 
 <article class="post">
   <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+
     <div class="post-meta">
       <span class="post-date">{{ page.date | date: "%B %d, %Y" }}</span>
       <span class="dot">•</span>
@@ -19,18 +23,18 @@ layout: default
       {% endif %}
     </div>
 
-    <h1 class="post-title">{{ page.title }}</h1>
-
     {% if page.subtitle %}
       <p class="post-subtitle">{{ page.subtitle }}</p>
     {% endif %}
   </header>
 
   <div class="post-content content">
-
     {% if page.cover %}
       <figure class="post-float-media">
-        <img src="{{ page.cover }}" alt="{{ page.title }} cover">
+        <!-- 2. Wrap the cover image in a 'glightbox' link -->
+        <a href="{{ page.cover }}" class="glightbox">
+          <img src="{{ page.cover }}" alt="{{ page.title }} cover">
+        </a>
         {% if page.cover_caption %}
           <figcaption class="muted">{{ page.cover_caption }}</figcaption>
         {% endif %}
@@ -44,3 +48,10 @@ layout: default
     <a class="link" href="/blog/">← Back to Blog</a>
   </footer>
 </article>
+
+<!-- 3. Add the JS at the very bottom -->
+<script src="https://cdn.jsdelivr.net"></script>
+<script type="text/javascript">
+  // This initializes the zoom effect for any link with class "glightbox"
+  const lightbox = GLightbox({ selector: '.glightbox' });
+</script>

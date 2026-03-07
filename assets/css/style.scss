@@ -1217,6 +1217,24 @@ a.ref-link:hover {
   color: var(--muted);
 }
 
+.post-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.post-item-title a {
+  text-decoration: none;
+  color: inherit; /* Keeps the color the same as your text */
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.post-item-title a:hover {
+  color: #2563eb;
+}
+
+
 html[data-theme="light"] .nav {
   background: rgba(255, 255, 255, 0.85);
   border-bottom: 1px solid rgba(0,0,0,0.08);
